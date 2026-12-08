@@ -1,6 +1,4 @@
 
-
-
 clc
 
 
@@ -17,17 +15,15 @@ elseif isunix
 end
 
 
-
-
 Harm_num = [3]; % NOTE: set max harm number you want to find
-Time_profile = "common"; % "ultra_fast", "common", "fine", "most_accurate"
+Time_profile = "most_accurate"; % "ultra_fast", "common", "fine", "most_accurate"
 Noisy_env = false; % NOTE: set if noise level is high
 
 Gen_Voltage_level = 1.0; % [V]
 DC_bias = 0.0; % [V] % NOTE: do not use
 F_min = 0.05;
 F_max = 30e6;
-F_num = 200;
+F_num = 20;
 
 % F_min = 0.2;
 % F_max = 0.2;
@@ -55,8 +51,6 @@ Settings.noise_env_flag = Noisy_env;
 Always_save_extra_data = true;
 
 %% LCR only
-
-
 Fig_FRA = gui.init_FRA_figure();
 Result = Measure.LCR_alone(LCR_dev_class_name, Settings, LCR_dev_GPIB_num, Fig_FRA);
 
@@ -81,7 +75,10 @@ disp(['Time prediction: ' num2str(Time_prediction_m, '%.1f') ' min'])
 %% Run with temp controller
 
 % NOTE: replace with real TC
-Temp_controller = adev_dummy.temp_ctrl;
+TC311_port_number = 8;
+Temp_controller = Cryotel_TC311(TC311_port_number);
+
+try
 
 Save_file_name = [];
 
@@ -99,10 +96,13 @@ disp([newline num2str(Full_time/60, '%.1f') ' min']);
 disp(['Time prediction: ' num2str(Time_prediction_m, '%.1f') ' min'])
 
 
+catch err
+    delete(Temp_controller)
+    rethrow(err)
+    
+end
 
-
-
-
+delete(Temp_controller)
 
 
 
