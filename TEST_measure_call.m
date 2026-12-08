@@ -75,7 +75,10 @@ disp(['Time prediction: ' num2str(Time_prediction_m, '%.1f') ' min'])
 %% Run with temp controller
 
 % NOTE: replace with real TC
-Temp_controller = adev_dummy.temp_ctrl;
+TC311_port_number = 8;
+Temp_controller = Cryotel_TC311(TC311_port_number);
+
+try
 
 Save_file_name = [];
 
@@ -93,10 +96,13 @@ disp([newline num2str(Full_time/60, '%.1f') ' min']);
 disp(['Time prediction: ' num2str(Time_prediction_m, '%.1f') ' min'])
 
 
+catch err
+    delete(Temp_controller)
+    rethrow(err)
+    
+end
 
-
-
-
+delete(Temp_controller)
 
 
 
