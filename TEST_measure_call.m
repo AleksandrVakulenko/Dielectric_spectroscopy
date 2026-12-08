@@ -54,7 +54,7 @@ Always_save_extra_data = true;
 Fig_FRA = gui.init_FRA_figure();
 Result = Measure.LCR_alone(LCR_dev_class_name, Settings, LCR_dev_GPIB_num, Fig_FRA);
 
-%%
+%% Run without temp controller
 
 Save_file_name = [];
 
@@ -62,7 +62,8 @@ full_timer = tic;
 Fig_FRA = gui.init_FRA_figure();
 
 [Result1, Extra_data_1] = Measure.single_sweep(LCR_dev_class_name, ...
-    Aster_addr, Settings, LCR_dev_GPIB_num, Fig_FRA, Always_save_extra_data);
+    Aster_addr, Settings, LCR_dev_GPIB_num, Fig_FRA, ...
+    Always_save_extra_data);
 
 data_operation.save_result_file(Result1, Extra_data_1, Save_file_name);
 
@@ -71,6 +72,25 @@ disp([newline num2str(Full_time/60, '%.1f') ' min']);
 disp(['Time prediction: ' num2str(Time_prediction_m, '%.1f') ' min'])
 
 
+%% Run with temp controller
+
+% NOTE: replace with real TC
+Temp_controller = adev_dummy.temp_ctrl;
+
+Save_file_name = [];
+
+full_timer = tic;
+Fig_FRA = gui.init_FRA_figure();
+
+[Result1, Extra_data_1] = Measure.single_sweep(LCR_dev_class_name, ...
+    Aster_addr, Settings, LCR_dev_GPIB_num, Fig_FRA, ...
+    Always_save_extra_data, Temp_controller);
+
+data_operation.save_result_file(Result1, Extra_data_1, Save_file_name);
+
+Full_time = toc(full_timer);
+disp([newline num2str(Full_time/60, '%.1f') ' min']);
+disp(['Time prediction: ' num2str(Time_prediction_m, '%.1f') ' min'])
 
 
 

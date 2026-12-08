@@ -8,7 +8,8 @@
 % 5) replace disp by klog
 
 function [Result, Extra_data] = single_sweep(LCR_dev_class_name, ...
-    Aster_addr, Settings, LCR_dev_GPIB_num, Fig_FRA, Always_save_extra_data)
+    Aster_addr, Settings, LCR_dev_GPIB_num, Fig_FRA, ...
+    Always_save_extra_data, Temp_ctrl)
 arguments
     LCR_dev_class_name
     Aster_addr
@@ -16,6 +17,7 @@ arguments
     LCR_dev_GPIB_num
     Fig_FRA = []
     Always_save_extra_data = false
+    Temp_ctrl adev_traits.Temp_ctrl_traits = adev_dummy.temp_ctrl;
 end
 
 if isempty(LCR_dev_class_name) || LCR_dev_class_name == ""
@@ -95,6 +97,12 @@ Stop_button = Fig.UserData.stop_button;
 Resources.stop_button = Stop_button;
 Resources.underrange_ind = Fig.UserData.underrange_ind;
 Resources.range_ind = Fig.UserData.range_ind;
+Resources.temp_indicator = Fig.UserData.temp_indicator;
+if isa(Temp_ctrl, "adev_dummy.temp_ctrl") || isempty(Temp_ctrl)
+    Resources.temp_controller = [];
+else
+    Resources.temp_controller = Temp_ctrl;
+end
 % FIXME: (2) place Ax_arr to Resourses
 
 % NOTE: init Aster and Gen(also Aster)
