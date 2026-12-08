@@ -18,7 +18,7 @@ Save_folder_name = "Result_LCR_01";
 
 Save_folder_name = char(Save_folder_name);
 
-exist = f_core.find_file_in_dir('.', Save_folder_name, "folder");
+exist = f_helper.find_file_in_dir('.', Save_folder_name, "folder");
 if ~exist
     mkdir(Save_folder_name);
 end
@@ -29,7 +29,7 @@ else
     File_name = [char(File_name) '.mat'];
 end
 
-exist = f_core.find_file_in_dir(Save_folder_name, File_name, "file");
+exist = f_helper.find_file_in_dir(Save_folder_name, File_name, "file");
 if exist
     stop = false;
     while ~stop
