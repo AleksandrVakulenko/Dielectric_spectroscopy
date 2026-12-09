@@ -17,6 +17,7 @@
 ## Сигнатуры
 
 ```matlab
+function Result = do_FRA_result(Result_1, Result_2, freq, Range_N, R_Scale, options)
 Result = do_FRA_result(Result_1, Result_2, freq, Range_N)
 Result = do_FRA_result(Result_1, Result_2, freq, Range_N, R_Scale)
 Result = do_FRA_result(..., Name=Value)
