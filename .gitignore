@@ -6,8 +6,8 @@
 *.pdf
 
 
-DOCS/obsidian_docs/*/.obsidian/workspace.json
-DOCS/obsidian_docs/*/.obsidian/workspace-mobile.json
-DOCS/obsidian_docs/*/.obsidian/cache/
-DOCS/obsidian_docs/*/.obsidian/graph.json
-DOCS/obsidian_docs/*/.trash/
+DOCS/obsidian_docs/.obsidian/workspace.json
+DOCS/obsidian_docs/.obsidian/workspace-mobile.json
+DOCS/obsidian_docs/.obsidian/cache/
+DOCS/obsidian_docs/.obsidian/graph.json
+DOCS/obsidian_docs/.trash/
