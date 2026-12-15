@@ -1,5 +1,5 @@
 % LCR_ALONE Measure a frequency list using only an external LCR meter.
-%   Result = LCR_ALONE(LCR_dev_class_name, Settings, LCR_dev_GPIB_num,
+%   Result = LCR_alone(LCR_dev_class_name, Settings, LCR_dev_GPIB_num,
 %   Fig_FRA) returns an array of Aster_FRA.LCR_result_type objects.
 %
 %   INPUTS:
@@ -24,6 +24,7 @@
 %
 %   See also Measure.single_sweep, Aster_FRA.LCR_measure,
 %   data_operation.save_result_file.
+
 function Result = LCR_alone(LCR_dev_class_name, Settings, ...
     LCR_dev_GPIB_num, Fig_FRA)
 arguments

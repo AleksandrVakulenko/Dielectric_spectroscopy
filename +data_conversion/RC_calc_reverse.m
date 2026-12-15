@@ -1,6 +1,6 @@
 
 % RC_CALC_REVERSE Convert an equivalent RC circuit to impedance.
-%   [Z_abs, Phi] = RC_CALC_REVERSE(C, R, Freq, Circuit) calculates impedance
+%   [Z_abs, Phi] = RC_calc_reverse(C, R, Freq, Circuit) calculates impedance
 %   magnitude and phase for a series or parallel RC circuit.
 %
 %   INPUTS:
@@ -19,6 +19,7 @@
 %       Uncertainties are not calculated.
 %
 %   See also data_conversion.RC_calc, TDFRA_fit_viewer.RC_calc.
+
 function [Z_abs, Phi] = RC_calc_reverse(C, R, Freq, Circuit)
     arguments
         C double

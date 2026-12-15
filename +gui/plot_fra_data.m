@@ -1,5 +1,5 @@
 % PLOT_FRA_DATA Plot capacitance and phase for a frequency-result array.
-%   PLOT_FRA_DATA(Fig_FRA, Result) updates the two axes created by
+%   plot_fra_data(Fig_FRA, Result) updates the two axes created by
 %   gui.init_FRA_figure.
 %
 %   INPUTS:
@@ -16,6 +16,7 @@
 %       set to 0.85*min(freq) and 1.15*max(freq).
 %
 %   See also gui.init_FRA_figure, data_conversion.RC_calc.
+
 function plot_fra_data(Fig_FRA, Result)
 
 if isempty(Fig_FRA) || ~isvalid(Fig_FRA)

@@ -1,7 +1,7 @@
 
 % OPEN_RESULT_FILE Load a measurement result saved by save_result_file.
-%   Result = OPEN_RESULT_FILE(Filename, Folder) loads the variable Result.
-%   [Result, Extra] = OPEN_RESULT_FILE(Filename, Folder) additionally tries
+%   Result = open_result_file(Filename, Folder) loads the variable Result.
+%   [Result, Extra] = open_result_file(Filename, Folder) additionally tries
 %   to load the optional variable Extra.
 %
 %   INPUTS:
@@ -18,6 +18,7 @@
 %       to load Extra is caught and Extra is set to [].
 %
 %   See also data_operation.save_result_file.
+
 function [Result, Extra] = open_result_file(Filename, Folder)
 
 File_addr = [char(Folder) filesep char(Filename)];

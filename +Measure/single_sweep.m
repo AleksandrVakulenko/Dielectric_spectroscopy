@@ -1,7 +1,7 @@
 
 
 % SINGLE_SWEEP Run a combined frequency measurement with LCR and Aster.
-%   [Result, Extra_data] = SINGLE_SWEEP(LCR_dev_class_name, Aster_addr,
+%   [Result, Extra_data] = single_sweep(LCR_dev_class_name, Aster_addr,
 %   Settings, LCR_dev_GPIB_num, Fig_FRA, Always_save_extra_data, Temp_ctrl)
 %   measures the requested frequencies with an external LCR meter and Aster.
 %
@@ -48,6 +48,8 @@
 % 3) init Aster frames on start and does not create them on second start
 % 4) add a slots to every device used in experiment
 % 5) replace disp by klog
+
+
 function [Result, Extra_data] = single_sweep(LCR_dev_class_name, ...
     Aster_addr, Settings, LCR_dev_GPIB_num, Fig_FRA, ...
     Always_save_extra_data, Temp_ctrl)

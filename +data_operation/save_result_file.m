@@ -1,8 +1,8 @@
 
 % SAVE_RESULT_FILE Save a measurement result and optional diagnostic data.
-%   SAVE_RESULT_FILE(Result) saves Result in Result_LCR_01 with a generated
+%   save_result_file(Result) saves Result in Result_LCR_01 with a generated
 %   timestamp-based MAT-file name.
-%   SAVE_RESULT_FILE(Result, Extra, File_name) also saves diagnostic data and
+%   save_result_file(Result, Extra, File_name) also saves diagnostic data and
 %   uses the specified base file name.
 %
 %   INPUTS:
@@ -20,6 +20,11 @@
 %       timestamp-based name until an unused name is found.
 %
 %   See also data_operation.open_result_file.
+
+
+% FIMXE: (0) check if file exist
+
+
 function save_result_file(Result, Extra, File_name)
 arguments
     Result Aster_FRA.LCR_result_type

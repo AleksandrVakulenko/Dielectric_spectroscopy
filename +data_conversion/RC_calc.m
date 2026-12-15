@@ -1,6 +1,6 @@
 
 % RC_CALC Convert impedance magnitude and phase to an equivalent RC circuit.
-%   [C, R, C_err, R_err] = RC_CALC(Z_abs, Z_abs_err, Phi, Phi_err, Freq,
+%   [C, R, C_err, R_err] = RC_calc(Z_abs, Z_abs_err, Phi, Phi_err, Freq,
 %   Circuit) calculates capacitance, resistance and their uncertainties for a
 %   series or parallel RC equivalent at the specified frequency.
 %
@@ -28,6 +28,7 @@
 %       supported where MATLAB applies it.
 %
 %   See also data_conversion.RC_calc_reverse, TDFRA_fit_viewer.RC_calc.
+
 function [C, R, C_err, R_err] = RC_calc(Z_abs, Z_abs_err, Phi, ...
     Phi_err, Freq, Circuit)
 
