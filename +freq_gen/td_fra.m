@@ -1,5 +1,4 @@
 
-% FIXME: check description
 % FIXME: do something with freq number and correction
 
 % Generate frequency list for Time-Domain Frequency-Response Analysis.
@@ -36,15 +35,18 @@
 %       N         - Number of elements in freq_list.
 %
 %   Errors:
-%       "Freq must be >= 0" - if f_min <= 0 or f_max <= 0.
+%       An error is raised when f_min <= 0 or f_max <= 0. The current
+%       implementation does not explicitly check f_min <= f_max.
 %
 %   Dependencies:
 %       TDFRA_fit_other.gen_freq_arr - external function/method used to
-%       generate the base frequency array.
+%       generate the base frequency array with correction enabled.
 %
 %   Example:
 %       % Generate 20 frequencies between 0.1 Hz and 10 kHz, shuffled
 %       [f, N] = td_fra(0.1, 1e4, 20, "order", "shuffle");
+%
+%   See also freq_gen.novocontrol, TDFRA_fit_other.gen_freq_arr.
 %
 
 
@@ -87,4 +89,3 @@ elseif options.order == "strait"
 end
 
 end
-

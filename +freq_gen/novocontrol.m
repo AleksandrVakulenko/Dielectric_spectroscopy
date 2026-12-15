@@ -1,6 +1,4 @@
 
-% FIXME: check description
-
 % Generate logarithmic frequency sweep (Novocontrol style).
 %
 %   [freq_list, N] = novocontrol(f_min, f_max, Scale) returns a column
@@ -35,12 +33,14 @@
 %       N         - Number of elements in freq_list.
 %
 %   Errors:
-%       "Freq must be >= 0"  - if f_min <= 0 or f_max <= 0.
-%       "Scale must be >= 1" - if Scale <= 1.
+%       An error is raised when f_min <= 0, f_max <= 0, or Scale <= 1.
+%       The current implementation does not explicitly check f_min <= f_max.
 %
 %   Example:
-%       % 10 points per decade from 1 Hz to 1 MHz, reversed order
-%       [f, N] = novocontrol(1, 1e6, 10, "order", "reverse");
+%       % Approximately 10 points per decade from 1 Hz to 1 MHz, reversed order
+%       [f, N] = novocontrol(1, 1e6, 10^(1/10), "order", "reverse");
+%
+%   See also freq_gen.td_fra, TDFRA_fit_other.gen_freq_arr.
 %
 
 
@@ -90,4 +90,3 @@ elseif options.order == "strait"
 end
 
 end
-

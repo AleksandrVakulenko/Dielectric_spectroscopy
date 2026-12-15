@@ -1,5 +1,29 @@
-
-
+% LCR_ALONE Measure a frequency list using only an external LCR meter.
+%   Result = LCR_ALONE(LCR_dev_class_name, Settings, LCR_dev_GPIB_num,
+%   Fig_FRA) returns an array of Aster_FRA.LCR_result_type objects.
+%
+%   INPUTS:
+%       LCR_dev_class_name - "LCR_8230_dev", or empty to disable LCR.
+%       Settings           - Structure with fields gen_amp, freq_list and
+%                            time_profile used by this function. Fields
+%                            dc_bias, harm_num and noise_env_flag are read
+%                            but do not affect the measurement.
+%       LCR_dev_GPIB_num   - GPIB address of the LCR meter.
+%       Fig_FRA            - Optional result figure from gui.init_FRA_figure.
+%                            Default = [].
+%
+%   OUTPUTS:
+%       Result             - LCR results in the order of the filtered input
+%                            frequency list. Frequencies below 10 Hz are
+%                            omitted. An empty result is returned when no
+%                            eligible frequencies remain or LCR is unavailable.
+%
+%   NOTES:
+%       This function does not connect to Aster and does not return diagnostic
+%       Extra data. Use data_operation.save_result_file to save the result.
+%
+%   See also Measure.single_sweep, Aster_FRA.LCR_measure,
+%   data_operation.save_result_file.
 function Result = LCR_alone(LCR_dev_class_name, Settings, ...
     LCR_dev_GPIB_num, Fig_FRA)
 arguments

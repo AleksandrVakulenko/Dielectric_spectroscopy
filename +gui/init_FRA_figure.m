@@ -1,6 +1,18 @@
 
+% INIT_FRA_FIGURE Create a figure for impedance-spectrum visualization.
+%   Fig_FRA = INIT_FRA_FIGURE() creates a figure with two axes and returns
+%   its handle. The axes are stored as Fig_FRA.UserData.ax_arr.
+%
+%   OUTPUTS:
+%       Fig_FRA - Figure handle used by gui.plot_fra_data. The upper axes
+%                 display capacitance and the lower axes display phase.
+%
+%   NOTES:
+%       This figure does not contain the Aster stop button, range indicators
+%       or temperature indicator; those belong to TDFRA_fit_gui.init_Aster_FRA_gui.
+%
+%   See also gui.plot_fra_data, TDFRA_fit_gui.init_Aster_FRA_gui.
 % FIXME: (1) add type for Fig_FRA
-
 function Fig_FRA = init_FRA_figure()
 
 Figure_pos = [468 218 686 783];

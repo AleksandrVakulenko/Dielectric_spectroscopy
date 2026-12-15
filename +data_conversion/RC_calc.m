@@ -1,9 +1,33 @@
 
-% NOTE: calc R[Ohm] and C[F] of series or parallel circuit 
-% by |Z|[Ohm] and Phi[deg]
-
-% NOTE: also calc its errors
-
+% RC_CALC Convert impedance magnitude and phase to an equivalent RC circuit.
+%   [C, R, C_err, R_err] = RC_CALC(Z_abs, Z_abs_err, Phi, Phi_err, Freq,
+%   Circuit) calculates capacitance, resistance and their uncertainties for a
+%   series or parallel RC equivalent at the specified frequency.
+%
+%   INPUTS:
+%       Z_abs     - Impedance magnitude, ohm.
+%       Z_abs_err - Standard uncertainty of the impedance magnitude, ohm.
+%       Phi       - Impedance phase, degrees.
+%       Phi_err   - Standard uncertainty of the phase, degrees.
+%       Freq      - Frequency, Hz.
+%       Circuit   - "series" or "parallel".
+%
+%   OUTPUTS:
+%       C         - Equivalent capacitance, farad.
+%       R         - Equivalent resistance, ohm.
+%       C_err     - Standard uncertainty of C, farad.
+%       R_err     - Standard uncertainty of R, ohm.
+%
+%   NOTES:
+%       Uncertainties are propagated independently; covariance terms are not
+%       included. The two circuit options are frequency-dependent equivalent
+%       representations, not identification of the physical sample structure.
+%       Most operations are element-wise. Some capacitance expressions use
+%       matrix multiplication between Omega and Z_abs, so array inputs must
+%       have dimensions compatible with every operation. Scalar expansion is
+%       supported where MATLAB applies it.
+%
+%   See also data_conversion.RC_calc_reverse, TDFRA_fit_viewer.RC_calc.
 function [C, R, C_err, R_err] = RC_calc(Z_abs, Z_abs_err, Phi, ...
     Phi_err, Freq, Circuit)
 

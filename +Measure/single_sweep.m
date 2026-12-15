@@ -1,12 +1,53 @@
 
 
+% SINGLE_SWEEP Run a combined frequency measurement with LCR and Aster.
+%   [Result, Extra_data] = SINGLE_SWEEP(LCR_dev_class_name, Aster_addr,
+%   Settings, LCR_dev_GPIB_num, Fig_FRA, Always_save_extra_data, Temp_ctrl)
+%   measures the requested frequencies with an external LCR meter and Aster.
+%
+%   INPUTS:
+%       LCR_dev_class_name - "LCR_8230_dev", or empty to disable LCR.
+%       Aster_addr         - Address of the Aster device.
+%       Settings           - Structure with fields gen_amp, dc_bias,
+%                            freq_list, harm_num, time_profile and
+%                            noise_env_flag.
+%       LCR_dev_GPIB_num   - GPIB address of the LCR meter.
+%       Fig_FRA            - Optional result figure from gui.init_FRA_figure.
+%                            Default = [].
+%       Always_save_extra_data - Save full diagnostic data for every valid
+%                            Aster point. Default = false.
+%       Temp_ctrl          - Temperature controller implementing
+%                            adev_traits.Temp_ctrl_traits. Default =
+%                            adev_dummy.temp_ctrl.
+%
+%   OUTPUTS:
+%       Result             - Array of Aster_FRA.LCR_result_type objects.
+%                            LCR points precede Aster points; global frequency
+%                            sorting is not guaranteed.
+%       Extra_data         - Array of Aster_FRA.LCR_extra_data_type objects.
+%                            In the Aster branch it corresponds to Result by
+%                            index. LCR points and Aster points without saved
+%                            diagnostics receive default containers.
+%
+%   NOTES:
+%       Frequencies <= 200 Hz are assigned to Aster and frequencies >= 100 Hz
+%       to LCR, so the 100--200 Hz interval overlaps. If LCR is unavailable,
+%       frequencies above 200 Hz are intentionally omitted.
+%       Invalid Aster points are omitted from both output arrays.
+%       Full Aster diagnostics are retained when quality < 50, when their
+%       size is below 200 KiB, or when Always_save_extra_data is true.
+%       If the Aster frequency list is empty, the function returns after the
+%       LCR part with Result containing LCR points and empty Extra_data.
+%
+%   See also Measure.LCR_alone, Aster_FRA.single_freq_measurment,
+%   Aster_FRA.LCR_res_to_Zmodel, data_operation.save_result_file.
+%
 % TODO:
 % 1) add master figure
 % 2) give this figure slots to Aster_FRA_gui
 % 3) init Aster frames on start and does not create them on second start
 % 4) add a slots to every device used in experiment
 % 5) replace disp by klog
-
 function [Result, Extra_data] = single_sweep(LCR_dev_class_name, ...
     Aster_addr, Settings, LCR_dev_GPIB_num, Fig_FRA, ...
     Always_save_extra_data, Temp_ctrl)
@@ -232,10 +273,3 @@ flag = cond1 || cond2;
 
 
 end
-
-
-
-
-
-
-

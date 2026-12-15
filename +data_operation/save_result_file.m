@@ -1,6 +1,25 @@
 
-% FIMXE: (0) check if file exist
-
+% SAVE_RESULT_FILE Save a measurement result and optional diagnostic data.
+%   SAVE_RESULT_FILE(Result) saves Result in Result_LCR_01 with a generated
+%   timestamp-based MAT-file name.
+%   SAVE_RESULT_FILE(Result, Extra, File_name) also saves diagnostic data and
+%   uses the specified base file name.
+%
+%   INPUTS:
+%       Result    - Aster_FRA.LCR_result_type array. An empty array is not
+%                   saved and produces a warning.
+%       Extra     - Optional Aster_FRA.LCR_extra_data_type array. Default =
+%                   Aster_FRA.LCR_extra_data_type.empty.
+%       File_name - Optional base name. The .mat extension is appended.
+%                   Default = [], which enables generated naming.
+%
+%   NOTES:
+%       The destination folder is Result_LCR_01 and is created if necessary.
+%       The MAT-file contains Result and, when Extra is nonempty, Extra.
+%       If the requested name already exists, it is replaced by a generated
+%       timestamp-based name until an unused name is found.
+%
+%   See also data_operation.open_result_file.
 function save_result_file(Result, Extra, File_name)
 arguments
     Result Aster_FRA.LCR_result_type

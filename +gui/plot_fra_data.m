@@ -1,6 +1,21 @@
-
-
-
+% PLOT_FRA_DATA Plot capacitance and phase for a frequency-result array.
+%   PLOT_FRA_DATA(Fig_FRA, Result) updates the two axes created by
+%   gui.init_FRA_figure.
+%
+%   INPUTS:
+%       Fig_FRA - Figure handle with Fig_FRA.UserData.ax_arr. The function
+%                 returns without plotting for an invalid figure or axes.
+%       Result  - Array of Aster_FRA.LCR_result_type objects.
+%
+%   NOTES:
+%       Capacitance and its uncertainty are calculated point by point with
+%       data_conversion.RC_calc using the "parallel" equivalent circuit.
+%       The upper axes show capacitance in pF and the lower axes show phase
+%       in degrees. Aster points are red; LCR and other sources are blue.
+%       Existing axes content is cleared on every call. Frequency limits are
+%       set to 0.85*min(freq) and 1.15*max(freq).
+%
+%   See also gui.init_FRA_figure, data_conversion.RC_calc.
 function plot_fra_data(Fig_FRA, Result)
 
 if isempty(Fig_FRA) || ~isvalid(Fig_FRA)
@@ -33,13 +48,8 @@ Aster_range = Source_arr == "Aster_FRA";
 LCR_range = Source_arr == "LCR";
 Other_range = ~(Aster_range | LCR_range);
 
-% NOTE: calc cap 
-% FIXME: BAD OLD VERSION
-% Cap_arr = 1./(2*pi*Res_arr.*Freq_arr);
-% Cap_arr_err = -1./(2*pi*Res_arr.^2.*Freq_arr).*Res_err_arr;
-
-% FIXME: could not pass array into RC_calc
-Circuit = "parallel"; % NOTE: "parallel" OR "series"
+% Calculate parallel RC capacitance point by point.
+Circuit = "parallel";
 N = numel(Freq_arr);
 Cap_arr = NaN(1, N);
 Cap_arr_err = NaN(1, N);
@@ -109,7 +119,3 @@ f_lim_max = f_max*1.15;
 xlim(Ax, [f_lim_min f_lim_max]);
 
 end
-
-
-
-

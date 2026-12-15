@@ -1,7 +1,24 @@
 
-% NOTE: calc |Z|[Ohm] and Phi[deg] of series or parallel circuit 
-% by R[Ohm] and C[F] values
-
+% RC_CALC_REVERSE Convert an equivalent RC circuit to impedance.
+%   [Z_abs, Phi] = RC_CALC_REVERSE(C, R, Freq, Circuit) calculates impedance
+%   magnitude and phase for a series or parallel RC circuit.
+%
+%   INPUTS:
+%       C       - Equivalent capacitance, farad.
+%       R       - Equivalent resistance, ohm.
+%       Freq    - Frequency, Hz.
+%       Circuit - "series" or "parallel".
+%
+%   OUTPUTS:
+%       Z_abs   - Impedance magnitude, ohm.
+%       Phi     - Impedance phase, degrees.
+%
+%   NOTES:
+%       Calculations use element-wise arithmetic. Array inputs must have
+%       compatible dimensions under MATLAB implicit expansion rules.
+%       Uncertainties are not calculated.
+%
+%   See also data_conversion.RC_calc, TDFRA_fit_viewer.RC_calc.
 function [Z_abs, Phi] = RC_calc_reverse(C, R, Freq, Circuit)
     arguments
         C double
