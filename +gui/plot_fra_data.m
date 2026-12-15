@@ -33,10 +33,21 @@ Aster_range = Source_arr == "Aster_FRA";
 LCR_range = Source_arr == "LCR";
 Other_range = ~(Aster_range | LCR_range);
 
-% NOTE: calc cap
-Cap_arr = 1./(2*pi*Res_arr.*Freq_arr);
-Cap_arr_err = -1./(2*pi*Res_arr.^2.*Freq_arr).*Res_err_arr;
+% NOTE: calc cap 
+% FIXME: BAD OLD VERSION
+% Cap_arr = 1./(2*pi*Res_arr.*Freq_arr);
+% Cap_arr_err = -1./(2*pi*Res_arr.^2.*Freq_arr).*Res_err_arr;
 
+% FIXME: could not pass array into RC_calc
+Circuit = "parallel"; % NOTE: "parallel" OR "series"
+N = numel(Freq_arr);
+Cap_arr = NaN(1, N);
+Cap_arr_err = NaN(1, N);
+for i = 1:N
+    [Cap_arr(i), ~, Cap_arr_err(i), ~] = ...
+        data_conversion.RC_calc(Res_arr(i), Res_err_arr(i), ...
+                                Phi_arr(i), Phi_err_arr(i), Freq_arr(i), Circuit);
+end
 
 cla(Ax1);
 cla(Ax2);
