@@ -109,14 +109,15 @@ end
 [Aster, Gen] = Aster_FRA.connect_to_devices(Aster_addr);
 Dev_handles.aster = Aster;
 Dev_handles.gen = Gen;
+% ------------------------------------
+
+
+try
+
 Aster.set_connection_mode("I2V");
 Aster.ADC_1_direction("internal"); % "internal", "external"
 Aster.ADC_2_direction("internal"); % "internal", "external"
 Aster.initiate(); % FIXME: (2) updates current direction to internal I2V
-% ------------------------------------
-
-ERR = [];
-try
 
 % NOTE: do not do pre measurments if LCR results avilable in freq range
 %   in range from 20 Hz to 200 Hz
@@ -133,7 +134,7 @@ end
 % Time_prediction_m = Aster_FRA_helper.time_prediction(Freq_arr, Time_profile);
 % disp(['Time prediction: ' num2str(Time_prediction_m, '%0.1f') ' min']); % FIXME: disp
 
-Timer_Aster_Part = tic;
+% Timer_Aster_Part = tic;
 Result_arr_Aster = Result_arr_LCR;
 NN = numel(Result_arr_Aster);
 if NN > 0
@@ -172,12 +173,21 @@ end
 
 catch ERR
     Aster_FRA.disconnect_devices(Aster, Gen);
+    if ~isempty(Fig) && isvalid(Fig)
+        close(Fig);
+    end
     rethrow(ERR);
 end
 
-if isempty(ERR)
-    Aster_FRA.disconnect_devices(Aster, Gen);
+
+Aster_FRA.disconnect_devices(Aster, Gen);
+
+if ~isempty(Fig) && isvalid(Fig)
+    close(Fig);
 end
+
+Result = Result_arr_Aster;
+Extra_data = Extra_data_arr;
 
 % FIXME: debug section
 % Full_time = toc(Timer_Aster_Part);
@@ -190,16 +200,9 @@ end
 % disp(['Time prediction: ' num2str(Time_prediction_m, '%0.1f') ' min']);
 
 
-
 % disp('Finish')
 
-if ~isempty(Fig) && isvalid(Fig)
-    close(Fig);
-end
 % --------------------------------------------------------------
-
-Result = Result_arr_Aster;
-Extra_data = Extra_data_arr;
 
 end
 
