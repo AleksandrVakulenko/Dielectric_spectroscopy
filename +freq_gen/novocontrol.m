@@ -67,7 +67,7 @@ freq_list = log10(f_max) : -log10(Scale) : log10(f_min);
 freq_list = 10.^freq_list;
 freq_list(freq_list < f_min) = [];
 
-if freq_list(1) ~= f_min
+if freq_list(end) ~= f_min
     freq_list(end+1) = f_min;
 end
 
