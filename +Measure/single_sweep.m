@@ -135,7 +135,12 @@ end
 
 Timer_Aster_Part = tic;
 Result_arr_Aster = Result_arr_LCR;
-Extra_data_arr = Aster_FRA.LCR_extra_data_type.empty;
+NN = numel(Result_arr_Aster);
+if NN > 0
+    Extra_data_arr(1:NN) = Aster_FRA.LCR_extra_data_type;
+else
+    Extra_data_arr = Aster_FRA.LCR_extra_data_type.empty;
+end
 N = numel(Freq_arr_Aster);
 for i = 1:N
     disp([newline 'Aster freq list: ' num2str(i) '/' num2str(N)]); % FIXME: disp
