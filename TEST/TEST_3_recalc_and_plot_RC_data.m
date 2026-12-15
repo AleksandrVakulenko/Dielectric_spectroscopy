@@ -20,6 +20,7 @@ Limit = 10; % [%]
 
 Result = data_operation.open_result_file(Filename, Folder);
 
+Circuit = "parallel";
 
 % CALC
 Freq_arr = [Result.freq];
@@ -29,31 +30,39 @@ Phi_arr = [Result.phi];
 Phi_err_arr = [Result.phi_err];
 Source_arr = [Result.source];
 
-Cap_par_arr = [];
-Cap_par_err_arr = [];
-Res_par_arr = [];
-Res_par_err_arr = [];
+Cap_out_arr = [];
+Cap_out_err_arr = [];
+Res_out_arr = [];
+Res_out_err_arr = [];
 for i = 1:numel(Freq_arr)
 
-    [Cap_par, Res_par, Cap_par_err, Res_par_err] = ...
+    [Cap_out, Res_out, Cap_out_err, Res_out_err] = ...
         data_conversion.RC_calc(Res_arr(i), Res_err_arr(i), ...
-        Phi_arr(i), Phi_err_arr(i), Freq_arr(i), "series");
+                                Phi_arr(i), Phi_err_arr(i), Freq_arr(i), Circuit);
 
-    Cap_par_arr = [Cap_par_arr Cap_par];
-    Cap_par_err_arr = [Cap_par_err_arr Cap_par_err];
-    Res_par_arr = [Res_par_arr Res_par];
-    Res_par_err_arr = [Res_par_err_arr Res_par_err];
+    Cap_out_arr = [Cap_out_arr Cap_out];
+    Cap_out_err_arr = [Cap_out_err_arr Cap_out_err];
+    Res_out_arr = [Res_out_arr Res_out];
+    Res_out_err_arr = [Res_out_err_arr Res_out_err];
 
 end
 
 
-Cap_err_rel = abs(Cap_par_err_arr./Cap_par_arr)*100; % [%]
-Res_err_rel = abs(Res_par_err_arr./Res_par_arr)*100; % [%]
+Cap_err_rel = abs(Cap_out_err_arr./Cap_out_arr)*100; % [%]
+Res_err_rel = abs(Res_out_err_arr./Res_out_arr)*100; % [%]
 
-Cap_par_err_arr(Cap_err_rel > Limit) = NaN;
-Res_par_err_arr(Res_err_rel > Limit) = NaN;
+Cap_out_err_arr(Cap_err_rel > Limit) = NaN;
+Res_out_err_arr(Res_err_rel > Limit) = NaN;
 
-
+if Circuit == "parallel"
+    Cap_label = 'C_p_a_r';
+    Res_label = 'R_p_a_r';
+elseif Circuit == "series"
+    Cap_label = 'C_s_e_r';
+    Res_label = 'R_s_e_r';
+else
+    error(['Wrong circuit: <' char(Circuit) '>'])
+end
 
 % PLOT
 
@@ -62,12 +71,12 @@ Ax_arr = Fig.UserData.ax_arr;
 Ax1 = Ax_arr(1);
 Ax2 = Ax_arr(2);
 
-errorbar(Freq_arr, Cap_par_arr*1e9, Cap_par_err_arr*1e9, '-r', 'Parent', Ax1);
-ylabel('C_p_a_r, nF', 'Parent', Ax1)
+errorbar(Freq_arr, Cap_out_arr*1e9, Cap_out_err_arr*1e9, '-r', 'Parent', Ax1);
+ylabel([Cap_label ', nF'], 'Parent', Ax1)
 set(Ax1, 'xscale', 'log')
 
-errorbar(Freq_arr, Res_par_arr/1e3, Res_par_err_arr/1e3, '-r', 'Parent', Ax2);
-ylabel('R_p_a_r, kOhm', 'Parent', Ax2);
+errorbar(Freq_arr, Res_out_arr, Res_out_err_arr, '-r', 'Parent', Ax2);
+ylabel([Res_label ', Ohm'], 'Parent', Ax2);
 set(Ax2, 'xscale', 'log')
 
 

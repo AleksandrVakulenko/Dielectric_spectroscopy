@@ -101,7 +101,7 @@ for i = 2:9
 
 %     errorbar(Freq, Harm_res(i, :), Harm_res_err(i, :), ...
 %         "DisplayName", [num2str(i)])
-    plot(Freq, Harm_phi)
+    plot(Freq, Harm_phi(i, :))
 
 end
 set(gca, 'xscale', 'log')
