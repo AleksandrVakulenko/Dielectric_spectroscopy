@@ -105,6 +105,13 @@ else
 end
 % FIXME: (2) place Ax_arr to Resourses
 
+
+if isempty(Freq_arr_Aster)
+    Result = Result_arr_LCR;
+    Extra_data = Aster_FRA.LCR_extra_data_type.empty;
+    return; % NOTE: early return
+end
+
 % NOTE: init Aster and Gen(also Aster)
 [Aster, Gen] = Aster_FRA.connect_to_devices(Aster_addr);
 Dev_handles.aster = Aster;
