@@ -50,7 +50,7 @@
 % 5) replace disp by klog
 
 
-function [Result, Extra_data] = single_sweep(LCR_dev_class_name, ...
+function [Result, Extra_data, Misc_data] = single_sweep(LCR_dev_class_name, ...
     Aster_addr, Settings, LCR_dev_GPIB_num, Fig_FRA, ...
     Always_save_extra_data, Temp_ctrl)
 arguments
@@ -71,6 +71,11 @@ elseif LCR_dev_class_name == "LCR_8230_dev"
 else
     error('LCR_dev_class_name: wrong value.');
 end
+
+% FIXME: could not be empty
+Temp_ctrl_avilable = ~isempty(Temp_ctrl) && ...
+                     ~isa(Temp_ctrl, "adev_dummy.temp_ctrl");
+
 
 
 Gen_Voltage_level = Settings.gen_amp;
@@ -109,6 +114,7 @@ end
 
 % NOTE: run LCR first if possible
 Result_arr_LCR = Aster_FRA.LCR_result_type.empty;
+Misc_data_arr = TDFRA_fit_core.Misc_data.empty();
 if LCR_avilable
     Aster_FRA.switch_to_LCR(Aster_addr); % FIXME: uses Aster connection
    
@@ -118,10 +124,21 @@ if LCR_avilable
             disp([newline 'LCR freq list: ' num2str(i) '/' num2str(N)]);
     
             Gen_freq = Freq_arr_LCR(i);
-            LCR_Result = Aster_FRA.LCR_measure(LCR_type, Gen_freq, ...
+            [LCR_Result, Time_data] = Aster_FRA.LCR_measure(LCR_type, Gen_freq, ...
                 Gen_Voltage_level, Time_profile);
             if ~isempty(LCR_Result)
                 % FIXME: do we need && Aster_FRA.FRA_results_check_valid(Fit_Result) here?
+                if Temp_ctrl_avilable
+                    Temp_data = TDFRA_fit_core.Temperature_data;
+                    Temp_data.time = 0;
+                    Temp_data.temp_a = Temp_ctrl.get_actual_temp();
+                else
+                    Temp_data = TDFRA_fit_core.Temperature_data.empty;
+                end
+                Misc_data = TDFRA_fit_core.Misc_data;
+                Misc_data.time_data = Time_data;
+                Misc_data.temp_data = Temp_data;
+                Misc_data_arr = [Misc_data_arr Misc_data];
                 LCR_Result.freq = Gen_freq;
                 Result_arr_LCR = [Result_arr_LCR LCR_Result];
                 gui.plot_fra_data(Fig_FRA, Result_arr_LCR);
@@ -142,6 +159,7 @@ end
 
 if isempty(Freq_arr_Aster)
     Result = Result_arr_LCR;
+    Misc_data = Misc_data_arr;
 
     NN = numel(Result);
     if NN > 0
@@ -149,6 +167,8 @@ if isempty(Freq_arr_Aster)
     else
         Extra_data = Aster_FRA.LCR_extra_data_type.empty;
     end
+
+    % FIXME: add Misc_data_arr
 
     return; % NOTE: early return
 end
@@ -162,10 +182,10 @@ Resources.stop_button = Stop_button;
 Resources.underrange_ind = Fig.UserData.underrange_ind;
 Resources.range_ind = Fig.UserData.range_ind;
 Resources.temp_indicator = Fig.UserData.temp_indicator;
-if isa(Temp_ctrl, "adev_dummy.temp_ctrl") || isempty(Temp_ctrl)
-    Resources.temp_controller = [];
-else
+if Temp_ctrl_avilable
     Resources.temp_controller = Temp_ctrl;
+else
+    Resources.temp_controller = [];
 end
 % FIXME: (2) place Ax_arr to Resourses
 
@@ -223,12 +243,13 @@ try
         Z_est = struct('type', 'res', 'value', Zmodel(Gen_freq));
     
         Fixed_range = [];
-        [Fit_Result, Extra_data] = Aster_FRA.single_freq_measurment(Resources, ...
+        [Fit_Result, Extra_data, Misc_data] = Aster_FRA.single_freq_measurment(Resources, ...
             Aster_addr, Gen_freq, Gen_Voltage_level, DC_bias, Harm_num, ...
             Z_est, Time_profile, Ax_arr, Fixed_range, false, Noisy_env, Dev_handles);
         if ~isempty(Fit_Result) && Aster_FRA.FRA_results_check_valid(Fit_Result)
             Fit_Result.freq = Gen_freq;
             Result_arr_Aster = [Result_arr_Aster Fit_Result];
+            Misc_data_arr = [Misc_data_arr Misc_data];
             if add_extra(Fit_Result, Extra_data) || Always_save_extra_data
                 Extra_data_arr = [Extra_data_arr Extra_data];
             else
@@ -257,6 +278,7 @@ end
 
 Result = Result_arr_Aster;
 Extra_data = Extra_data_arr;
+Misc_data = Misc_data_arr;
 
 % FIXME: debug section
 % Full_time = toc(Timer_Aster_Part);
