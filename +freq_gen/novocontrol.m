@@ -20,7 +20,7 @@
 %
 %   Name-Value Pair Arguments:
 %       "order"  - Order of the returned frequency list. One of:
-%                    "strait"  (default) - descending logarithmic order.
+%                    "direct"  (default) - descending logarithmic order.
 %                    "reverse"          - ascending order.
 %                    "shuffle"          - random permutation.
 %       "repeat" - Positive integer (default = 1). Number of times the
@@ -50,7 +50,7 @@ arguments
     f_max
     Scale
     options.order {mustBeMember(options.order, ...
-        ["strait", "reverse", "shuffle"])} = "strait"
+        ["direct", "reverse", "shuffle"])} = "direct"
     options.repeat {mustBeInteger(options.repeat), ...
         mustBeGreaterThanOrEqual(options.repeat, 1)} = 1
 end
@@ -85,7 +85,7 @@ if options.order == "shuffle"
     freq_list = freq_list(inds);
 elseif options.order == "reverse"
     freq_list = flip(freq_list);
-elseif options.order == "strait"
+elseif options.order == "direct"
     % do nothing
 end
 
