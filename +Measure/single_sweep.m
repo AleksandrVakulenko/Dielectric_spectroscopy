@@ -170,14 +170,14 @@ end
 % FIXME: (2) place Ax_arr to Resourses
 
 
-try
-    
 % NOTE: init Aster and Gen(also Aster)
 [Aster, Gen] = Aster_FRA.connect_to_devices(Aster_addr);
 Dev_handles.aster = Aster;
 Dev_handles.gen = Gen;
 % ------------------------------------
 
+try
+    
 Aster.set_connection_mode("I2V");
 Aster.ADC_1_direction("internal"); % "internal", "external"
 Aster.ADC_2_direction("internal"); % "internal", "external"
