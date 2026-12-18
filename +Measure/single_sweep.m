@@ -170,71 +170,76 @@ end
 % FIXME: (2) place Ax_arr to Resourses
 
 
-% NOTE: init Aster and Gen(also Aster)
-[Aster, Gen] = Aster_FRA.connect_to_devices(Aster_addr);
-Dev_handles.aster = Aster;
-Dev_handles.gen = Gen;
-% ------------------------------------
+try
+    % NOTE: init Aster and Gen(also Aster)
+    [Aster, Gen] = Aster_FRA.connect_to_devices(Aster_addr);
+    Dev_handles.aster = Aster;
+    Dev_handles.gen = Gen;
+catch err
+    if ~isempty(Fig) && isvalid(Fig)
+        close(Fig);
+    end
+    rethrow(err);
+end
+
 
 try
+    Aster.set_connection_mode("I2V");
+    Aster.ADC_1_direction("internal"); % "internal", "external"
+    Aster.ADC_2_direction("internal"); % "internal", "external"
+    Aster.initiate(); % FIXME: (2) updates current direction to internal I2V
     
-Aster.set_connection_mode("I2V");
-Aster.ADC_1_direction("internal"); % "internal", "external"
-Aster.ADC_2_direction("internal"); % "internal", "external"
-Aster.initiate(); % FIXME: (2) updates current direction to internal I2V
-
-% NOTE: do not do pre measurments if LCR results avilable in freq range
-%   in range from 20 Hz to 200 Hz
-flag = Aster_FRA_helper.is_LCR_results_valid_as_pre(Result_arr_LCR);
-if ~flag
-    disp(['RUN PRE MEASURMENTS' newline]) % FIXME: disp
-    Results_arr_PRE = Aster_FRA.pre_measurment(Resources, Aster_addr, ...
-        Gen_Voltage_level, Ax_arr, Dev_handles);
-    disp(['PRE MEASURMENTS FINISH' newline]) % FIXME: disp
-else
-    Results_arr_PRE = Aster_FRA.LCR_result_type.empty;
-end
-
-% Time_prediction_m = Aster_FRA_helper.time_prediction(Freq_arr, Time_profile);
-% disp(['Time prediction: ' num2str(Time_prediction_m, '%0.1f') ' min']); % FIXME: disp
-
-% Timer_Aster_Part = tic;
-Result_arr_Aster = Result_arr_LCR;
-NN = numel(Result_arr_Aster);
-if NN > 0
-    Extra_data_arr(1:NN) = Aster_FRA.LCR_extra_data_type;
-else
-    Extra_data_arr = Aster_FRA.LCR_extra_data_type.empty;
-end
-N = numel(Freq_arr_Aster);
-for i = 1:N
-    disp([newline 'Aster freq list: ' num2str(i) '/' num2str(N)]); % FIXME: disp
-
-    Gen_freq = Freq_arr_Aster(i);
-%     Gen_Voltage_level = Voltage_amp_arr(i);
-
-    Zmodel = Aster_FRA.LCR_res_to_Zmodel(Result_arr_Aster, Results_arr_PRE);
-    Z_est = struct('type', 'res', 'value', Zmodel(Gen_freq));
-
-    Fixed_range = [];
-    [Fit_Result, Extra_data] = Aster_FRA.single_freq_measurment(Resources, Aster_addr, ...
-        Gen_freq, Gen_Voltage_level, DC_bias, Harm_num, Z_est, Time_profile, ...
-        Ax_arr, Fixed_range, false, Noisy_env, Dev_handles);
-    if ~isempty(Fit_Result) && Aster_FRA.FRA_results_check_valid(Fit_Result)
-        Fit_Result.freq = Gen_freq;
-        Result_arr_Aster = [Result_arr_Aster Fit_Result];
-        if add_extra(Fit_Result, Extra_data) || Always_save_extra_data
-            Extra_data_arr = [Extra_data_arr Extra_data];
-        else
-            Extra_data = Aster_FRA.LCR_extra_data_type; % NOTE: default is NaN
-            Extra_data_arr = [Extra_data_arr Extra_data];
-        end
-        gui.plot_fra_data(Fig_FRA, Result_arr_Aster);
+    % NOTE: do not do pre measurments if LCR results avilable in freq range
+    %   in range from 20 Hz to 200 Hz
+    flag = Aster_FRA_helper.is_LCR_results_valid_as_pre(Result_arr_LCR);
+    if ~flag
+        disp(['RUN PRE MEASURMENTS' newline]) % FIXME: disp
+        Results_arr_PRE = Aster_FRA.pre_measurment(Resources, Aster_addr, ...
+            Gen_Voltage_level, Ax_arr, Dev_handles);
+        disp(['PRE MEASURMENTS FINISH' newline]) % FIXME: disp
+    else
+        Results_arr_PRE = Aster_FRA.LCR_result_type.empty;
     end
-
-    % FIXME: it is bad in shuffled freq array
-end
-
+    
+    % Time_prediction_m = Aster_FRA_helper.time_prediction(Freq_arr, Time_profile);
+    % disp(['Time prediction: ' num2str(Time_prediction_m, '%0.1f') ' min']); % FIXME: disp
+    
+    % Timer_Aster_Part = tic;
+    Result_arr_Aster = Result_arr_LCR;
+    NN = numel(Result_arr_Aster);
+    if NN > 0
+        Extra_data_arr(1:NN) = Aster_FRA.LCR_extra_data_type;
+    else
+        Extra_data_arr = Aster_FRA.LCR_extra_data_type.empty;
+    end
+    N = numel(Freq_arr_Aster);
+    for i = 1:N
+        disp([newline 'Aster freq list: ' num2str(i) '/' num2str(N)]); % FIXME: disp
+    
+        Gen_freq = Freq_arr_Aster(i);
+    %     Gen_Voltage_level = Voltage_amp_arr(i);
+    
+        Zmodel = Aster_FRA.LCR_res_to_Zmodel(Result_arr_Aster, Results_arr_PRE);
+        Z_est = struct('type', 'res', 'value', Zmodel(Gen_freq));
+    
+        Fixed_range = [];
+        [Fit_Result, Extra_data] = Aster_FRA.single_freq_measurment(Resources, ...
+            Aster_addr, Gen_freq, Gen_Voltage_level, DC_bias, Harm_num, ...
+            Z_est, Time_profile, Ax_arr, Fixed_range, false, Noisy_env, Dev_handles);
+        if ~isempty(Fit_Result) && Aster_FRA.FRA_results_check_valid(Fit_Result)
+            Fit_Result.freq = Gen_freq;
+            Result_arr_Aster = [Result_arr_Aster Fit_Result];
+            if add_extra(Fit_Result, Extra_data) || Always_save_extra_data
+                Extra_data_arr = [Extra_data_arr Extra_data];
+            else
+                Extra_data = Aster_FRA.LCR_extra_data_type; % NOTE: default is NaN
+                Extra_data_arr = [Extra_data_arr Extra_data];
+            end
+            gui.plot_fra_data(Fig_FRA, Result_arr_Aster);
+        end
+    
+        % FIXME: it is bad in shuffled freq array
+    end
 catch ERR
     Aster_FRA.disconnect_devices(Aster, Gen);
     if ~isempty(Fig) && isvalid(Fig)
