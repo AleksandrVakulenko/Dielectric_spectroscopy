@@ -23,13 +23,13 @@ function [freq_list, N] = novocontrol(f_min, f_max, Scale, options)
 - `options.order` — `"direct"` (по умолчанию), `"reverse"` или `"shuffle"`;
 - `options.repeat` — целое число повторений не меньше 1, по умолчанию 1.
 
-Значение `"direct"` является историческим написанием и должно сохраняться именно в такой форме. Базовый порядок — убывающий; `"reverse"` обращает его, `"shuffle"` выполняет случайную перестановку. При `repeat > 1` повторённый список сначала сортируется по возрастанию, а затем применяется выбранный `order`.
+Базовый порядок — убывающий; `"reverse"` обращает его, `"shuffle"` выполняет случайную перестановку. При `repeat > 1` повторённый список сначала упорядочивается по убыванию через `flip(sort(freq_list))`, а затем применяется выбранный `order`. Поэтому `"direct"` сохраняет убывание, `"reverse"` даёт возрастание, `"shuffle"` — случайную перестановку.
 
 ### Выходы и ограничения
 
 `freq_list` — столбец частот в герцах, `N` — число элементов с учётом повторений. Например, приблизительно десять точек на декаду задаются как `Scale = 10^(1/10)`, а не `Scale = 10`.
 
-Ошибка возникает при `f_min <= 0`, `f_max <= 0` или `Scale <= 1`. Явной проверки `f_min <= f_max` нет. Функция не применяет коррекцию частот относительно сетевой частоты; для TD-FRA предусмотрена отдельная [`freq_gen.td_fra`](freq_gen.td_fra).
+Ошибка возникает при `f_min <= 0`, `f_max <= 0`, `Scale <= 1` или `f_min > f_max`. Проверка отношения границ выполняется явно до формирования итогового списка. Функция не применяет коррекцию частот относительно сетевой частоты; для TD-FRA предусмотрена отдельная [`freq_gen.td_fra`](freq_gen.td_fra).
 
 ### Пример
 
@@ -43,4 +43,4 @@ function [freq_list, N] = novocontrol(f_min, f_max, Scale, options)
 - [[03_Справочник/Функции_и_типы/freq_gen.td_fra|freq_gen.td_fra]]
 - [[03_Справочник/Функции_и_типы/TDFRA_fit_other.gen_freq_arr|TDFRA_fit_other.gen_freq_arr]]
 
-[Исходный файл](https://github.com/AleksandrVakulenko/Dielectric_spectroscopy/blob/32835301874fee47306fff3777894e6870088382/+freq_gen/novocontrol.m)
+[Исходный файл](https://github.com/AleksandrVakulenko/Dielectric_spectroscopy/blob/e8bbef29e605868d8b1c3a8ab4fe2f0ca5e058d5/+freq_gen/novocontrol.m)

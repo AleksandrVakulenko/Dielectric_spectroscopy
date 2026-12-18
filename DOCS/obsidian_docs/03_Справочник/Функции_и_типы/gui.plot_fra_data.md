@@ -19,7 +19,7 @@ function plot_fra_data(Fig_FRA, Result)
 - `Fig_FRA` — figure, созданная [`gui.init_FRA_figure`](gui.init_FRA_figure), с полем `UserData.ax_arr`;
 - `Result` — массив объектов [`Aster_FRA.LCR_result_type`](Aster_FRA.LCR_result_type).
 
-Если figure или любая из двух осей недействительна либо `Fig_FRA` пуст, функция возвращается без построения.
+Если figure или любая из двух осей недействительна либо `Fig_FRA` пуст, функция возвращается без построения. Если из `Result` получен пустой массив частот `Freq_arr`, выполняется ранний возврат до очистки осей, расчёта RC-параметров и установки пределов; существующее содержимое графиков при этом не изменяется.
 
 ### Содержимое графиков
 
@@ -41,4 +41,4 @@ function plot_fra_data(Fig_FRA, Result)
 - [[03_Справочник/Функции_и_типы/Measure.single_sweep|Measure.single_sweep]]
 - [[03_Справочник/Функции_и_типы/Measure.LCR_alone|Measure.LCR_alone]]
 
-[Исходный файл](https://github.com/AleksandrVakulenko/Dielectric_spectroscopy/blob/32835301874fee47306fff3777894e6870088382/+gui/plot_fra_data.m)
+[Исходный файл](https://github.com/AleksandrVakulenko/Dielectric_spectroscopy/blob/e8bbef29e605868d8b1c3a8ab4fe2f0ca5e058d5/+gui/plot_fra_data.m)

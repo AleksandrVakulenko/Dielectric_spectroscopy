@@ -52,7 +52,7 @@ $$
 
 - RC-параметры являются частотным эквивалентом, а не идентификацией физической структуры образца.
 - При сингулярных значениях тригонометрических функций возможны `Inf` или `NaN`; специальной регуляризации нет.
-- Большинство операций поэлементные, но выражения для ёмкости содержат `Omega*Z_abs`. Поэтому произвольная векторизация не гарантируется: размеры массивов должны быть совместимы со всеми операциями. Для массива независимых точек надёжно использовать цикл, как это делает [`gui.plot_fra_data`](gui.plot_fra_data).
+- Расчётные операции, включая `Omega.*Z_abs`, выполняются поэлементно. Скаляры и массивы можно сочетать при совместимости размеров по правилам MATLAB implicit expansion. [`gui.plot_fra_data`](gui.plot_fra_data) по-прежнему вызывает функцию отдельно для каждой точки спектра.
 
 Функция отличается от [`TDFRA_fit_viewer.RC_calc`](TDFRA_fit_viewer.RC_calc): последняя принимает комплексный импеданс `Z`, не принимает ошибки и возвращает только `C` и `R`. Обратный пересчёт без ошибок выполняет [`data_conversion.RC_calc_reverse`](data_conversion.RC_calc_reverse).
 
@@ -62,4 +62,4 @@ $$
 - [[03_Справочник/Функции_и_типы/TDFRA_fit_viewer.RC_calc|TDFRA_fit_viewer.RC_calc]]
 - [[03_Справочник/Функции_и_типы/gui.plot_fra_data|gui.plot_fra_data]]
 
-[Исходный файл](https://github.com/AleksandrVakulenko/Dielectric_spectroscopy/blob/32835301874fee47306fff3777894e6870088382/+data_conversion/RC_calc.m)
+[Исходный файл](https://github.com/AleksandrVakulenko/Dielectric_spectroscopy/blob/e8bbef29e605868d8b1c3a8ab4fe2f0ca5e058d5/+data_conversion/RC_calc.m)

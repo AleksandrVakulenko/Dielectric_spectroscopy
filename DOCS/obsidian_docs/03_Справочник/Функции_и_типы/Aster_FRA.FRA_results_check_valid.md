@@ -8,7 +8,7 @@
 
 ## Техническое описание
 
-Возвращает логические индексы элементов [`LCR_result_type`](Aster_FRA.LCR_result_type), у которых модуль и фаза импеданса и их ошибки не являются `NaN`. Для пустого входного массива возвращает `false`.
+Возвращает логические индексы элементов [`LCR_result_type`](Aster_FRA.LCR_result_type), у которых поля `res_abs`, `res_abs_err`, `phi` и `phi_err` непусты, а центральные значения `res_abs` и `phi` не являются `NaN`. Значения `NaN` в `res_abs_err` и `phi_err` допускаются: неопределённость может быть неизвестна при наличии самого измеренного значения. Для пустого входного массива возвращает `false`.
 
 ### Сигнатура
 
@@ -20,4 +20,4 @@ function inds = FRA_results_check_valid(Result_arr_Aster)
 
 - [[03_Справочник/Функции_и_типы/Aster_FRA.LCR_result_type|Aster_FRA.LCR_result_type]]
 
-[Исходный файл](https://github.com/AleksandrVakulenko/Aster_FRA/blob/906cf9a0310d5939e993bda389b45acf82777c7e/+Aster_FRA/FRA_results_check_valid.m)
+[Исходный файл](https://github.com/AleksandrVakulenko/Aster_FRA/blob/09e126a77c4002d3344989817cb86a924af1f13c/+Aster_FRA/FRA_results_check_valid.m)

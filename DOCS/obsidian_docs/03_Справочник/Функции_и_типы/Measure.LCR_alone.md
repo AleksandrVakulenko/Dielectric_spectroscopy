@@ -35,11 +35,11 @@ function Result = LCR_alone(LCR_dev_class_name, Settings, ...
 Для каждой частоты функция:
 
 1. вызывает [`Aster_FRA.LCR_measure`](Aster_FRA.LCR_measure);
-2. записывает фактическую частоту в `LCR_Result.freq`;
-3. добавляет объект к результату;
+2. если возвращённый объект непуст, записывает фактическую частоту в `LCR_Result.freq`;
+3. добавляет непустой объект к результату;
 4. обновляет график через [`gui.plot_fra_data`](gui.plot_fra_data).
 
-После цикла вызывается [`Aster_FRA_helper.LCR_terminate`](Aster_FRA_helper.LCR_terminate). Отдельного выхода `Extra` нет. Сохранение выполняется вызовом [`data_operation.save_result_file`](data_operation.save_result_file), например `data_operation.save_result_file(Result)`.
+Пустой результат `LCR_measure` пропускается и не прерывает обработку остальных частот. После цикла вызывается [`Aster_FRA_helper.LCR_terminate`](Aster_FRA_helper.LCR_terminate). Тот же вызов выполняется в `catch` при ошибке цикла, после чего ошибка повторно выбрасывается. Отдельного выхода `Extra` нет. Сохранение выполняется вызовом [`data_operation.save_result_file`](data_operation.save_result_file), например `data_operation.save_result_file(Result)`.
 
 ### Основные связи
 
@@ -49,4 +49,4 @@ function Result = LCR_alone(LCR_dev_class_name, Settings, ...
 - [[03_Справочник/Функции_и_типы/gui.init_FRA_figure|gui.init_FRA_figure]]
 - [[03_Справочник/Функции_и_типы/data_operation.save_result_file|data_operation.save_result_file]]
 
-[Исходный файл](https://github.com/AleksandrVakulenko/Dielectric_spectroscopy/blob/32835301874fee47306fff3777894e6870088382/+Measure/LCR_alone.m)
+[Исходный файл](https://github.com/AleksandrVakulenko/Dielectric_spectroscopy/blob/e8bbef29e605868d8b1c3a8ab4fe2f0ca5e058d5/+Measure/LCR_alone.m)

@@ -35,9 +35,9 @@ function [Result, Extra_data] = single_sweep(LCR_dev_class_name, ...
 ### Выходы
 
 - `Result` — массив [`Aster_FRA.LCR_result_type`](Aster_FRA.LCR_result_type). Сначала расположены точки LCR, затем валидные точки Aster. Глобальная сортировка по частоте не гарантируется.
-- `Extra_data` — массив [`Aster_FRA.LCR_extra_data_type`](Aster_FRA.LCR_extra_data_type). В ветке с измерениями Aster он соответствует `Result` по индексам. Точкам LCR и точкам Aster без сохранённой диагностики соответствуют контейнеры по умолчанию.
+- `Extra_data` — массив [`Aster_FRA.LCR_extra_data_type`](Aster_FRA.LCR_extra_data_type), соответствующий `Result` по индексам. Точкам LCR и точкам Aster без сохранённой диагностики соответствуют контейнеры по умолчанию.
 
-Если список частот Aster пуст, выполняется ранний выход: `Result` содержит только точки LCR, а `Extra_data` является пустым массивом `Aster_FRA.LCR_extra_data_type.empty`.
+Если список частот Aster пуст, выполняется ранний выход: `Result` содержит только точки LCR. Для каждой такой точки создаётся контейнер `Aster_FRA.LCR_extra_data_type` по умолчанию, поэтому соответствие индексов сохраняется. Пустой `Extra_data` возвращается только когда пуст и сам `Result`. Ранний выход выполняется до создания интерфейса Aster.
 
 ### Распределение частот
 
@@ -46,7 +46,7 @@ function [Result, Extra_data] = single_sweep(LCR_dev_class_name, ...
 - диапазон 100–200 Гц измеряется обоими приборами при доступном LCR;
 - при недоступном LCR частоты выше 200 Гц намеренно исключаются, а не перенаправляются на Aster.
 
-LCR-часть выполняется первой. Если её результаты пригодны как предварительные, они используются для построения `Zmodel`; иначе вызывается [`Aster_FRA.pre_measurment`](Aster_FRA.pre_measurment). Для каждой частоты Aster модель преобразуется в `Z_est`, необходимую прогнозу диапазона токового канала.
+LCR-часть выполняется первой. Пустой объект, возвращённый [`Aster_FRA.LCR_measure`](Aster_FRA.LCR_measure), пропускается без присваивания частоты и не останавливает цикл. После нормального завершения цикла и при ошибке внутри него вызывается [`Aster_FRA_helper.LCR_terminate`](Aster_FRA_helper.LCR_terminate), после чего ошибка повторно выбрасывается. Если результаты LCR пригодны как предварительные, они используются для построения `Zmodel`; иначе вызывается [`Aster_FRA.pre_measurment`](Aster_FRA.pre_measurment). Для каждой частоты Aster модель преобразуется в `Z_est`, необходимую прогнозу диапазона токового канала.
 
 ### Диагностика и ошибки точек
 
@@ -58,7 +58,7 @@ LCR-часть выполняется первой. Если её результ
 
 В остальных случаях в выходной массив добавляется контейнер по умолчанию, чтобы сохранить соответствие индексов.
 
-Функция создаёт отдельный интерфейс [`TDFRA_fit_gui.init_Aster_FRA_gui`](TDFRA_fit_gui.init_Aster_FRA_gui) с кнопкой остановки, индикаторами диапазона и температуры. `Fig_FRA` служит только для итоговых графиков через [`gui.plot_fra_data`](gui.plot_fra_data). Сохранение результатов выполняется отдельно через [`data_operation.save_result_file`](data_operation.save_result_file).
+После проверки непустого списка частот Aster функция создаёт отдельный интерфейс [`TDFRA_fit_gui.init_Aster_FRA_gui`](TDFRA_fit_gui.init_Aster_FRA_gui) с кнопкой остановки, индикаторами диапазона и температуры. Если подключение устройств завершается ошибкой, этот интерфейс закрывается перед повторным выбросом ошибки. При ошибке основного измерительного блока дополнительно вызывается [`Aster_FRA.disconnect_devices`](Aster_FRA.disconnect_devices); после штатного завершения устройства отключаются, а интерфейс закрывается. `Fig_FRA` служит только для итоговых графиков через [`gui.plot_fra_data`](gui.plot_fra_data). Сохранение результатов выполняется отдельно через [`data_operation.save_result_file`](data_operation.save_result_file).
 
 ### Основные связи
 
@@ -69,4 +69,4 @@ LCR-часть выполняется первой. Если её результ
 - [[03_Справочник/Функции_и_типы/gui.plot_fra_data|gui.plot_fra_data]]
 - [[03_Справочник/Функции_и_типы/data_operation.save_result_file|data_operation.save_result_file]]
 
-[Исходный файл](https://github.com/AleksandrVakulenko/Dielectric_spectroscopy/blob/32835301874fee47306fff3777894e6870088382/+Measure/single_sweep.m)
+[Исходный файл](https://github.com/AleksandrVakulenko/Dielectric_spectroscopy/blob/e8bbef29e605868d8b1c3a8ab4fe2f0ca5e058d5/+Measure/single_sweep.m)

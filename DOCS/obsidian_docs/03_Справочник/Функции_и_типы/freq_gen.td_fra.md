@@ -27,7 +27,7 @@ function [freq_list, N] = td_fra(f_min, f_max, count, options)
 
 ### Выходы и ограничения
 
-`freq_list` — столбец частот, `N` — итоговое число точек. Из-за коррекции фактические частоты могут отличаться от некорректированной логарифмической сетки. Ошибка возникает при неположительной границе; явной проверки `f_min <= f_max` нет.
+`freq_list` — столбец частот, `N` — итоговое число точек. Из-за коррекции фактические частоты могут отличаться от некорректированной логарифмической сетки. Ошибка возникает при неположительной границе или `f_min > f_max`; отношение границ проверяется явно.
 
 В отличие от [`freq_gen.novocontrol`](freq_gen.novocontrol), плотность задаётся числом точек `count`, а не мультипликативным шагом `Scale`.
 
@@ -45,4 +45,4 @@ Settings.freq_list = f;
 - [[03_Справочник/Функции_и_типы/TDFRA_fit_other.correct_freq_list|TDFRA_fit_other.correct_freq_list]]
 - [[03_Справочник/Функции_и_типы/Measure.single_sweep|Measure.single_sweep]]
 
-[Исходный файл](https://github.com/AleksandrVakulenko/Dielectric_spectroscopy/blob/32835301874fee47306fff3777894e6870088382/+freq_gen/td_fra.m)
+[Исходный файл](https://github.com/AleksandrVakulenko/Dielectric_spectroscopy/blob/e8bbef29e605868d8b1c3a8ab4fe2f0ca5e058d5/+freq_gen/td_fra.m)
