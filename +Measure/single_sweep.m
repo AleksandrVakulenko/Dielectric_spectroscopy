@@ -142,7 +142,14 @@ end
 
 if isempty(Freq_arr_Aster)
     Result = Result_arr_LCR;
-    Extra_data = Aster_FRA.LCR_extra_data_type.empty;
+
+    NN = numel(Result);
+    if NN > 0
+        Extra_data(1:NN) = Aster_FRA.LCR_extra_data_type;
+    else
+        Extra_data = Aster_FRA.LCR_extra_data_type.empty;
+    end
+
     return; % NOTE: early return
 end
 
