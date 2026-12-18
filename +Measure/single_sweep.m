@@ -112,26 +112,31 @@ Result_arr_LCR = Aster_FRA.LCR_result_type.empty;
 if LCR_avilable
     Aster_FRA.switch_to_LCR(Aster_addr); % FIXME: uses Aster connection
    
-    N = numel(Freq_arr_LCR);
-    for i = 1:N
-        disp([newline 'LCR freq list: ' num2str(i) '/' num2str(N)]);
-
-        Gen_freq = Freq_arr_LCR(i);
-        LCR_Result = Aster_FRA.LCR_measure(LCR_type, Gen_freq, ...
-            Gen_Voltage_level, Time_profile);
-        if ~isempty(LCR_Result)
-            % FIXME: do we need && Aster_FRA.FRA_results_check_valid(Fit_Result) here?
-            LCR_Result.freq = Gen_freq;
-            Result_arr_LCR = [Result_arr_LCR LCR_Result];
-            gui.plot_fra_data(Fig_FRA, Result_arr_LCR);
+    try
+        N = numel(Freq_arr_LCR);
+        for i = 1:N
+            disp([newline 'LCR freq list: ' num2str(i) '/' num2str(N)]);
+    
+            Gen_freq = Freq_arr_LCR(i);
+            LCR_Result = Aster_FRA.LCR_measure(LCR_type, Gen_freq, ...
+                Gen_Voltage_level, Time_profile);
+            if ~isempty(LCR_Result)
+                % FIXME: do we need && Aster_FRA.FRA_results_check_valid(Fit_Result) here?
+                LCR_Result.freq = Gen_freq;
+                Result_arr_LCR = [Result_arr_LCR LCR_Result];
+                gui.plot_fra_data(Fig_FRA, Result_arr_LCR);
+            end
         end
+    catch err
+        Aster_FRA_helper.LCR_terminate(LCR_type);
+        rethrow(err);
     end
-end
 
-% NOTE: terminate LCR
-if LCR_avilable
     Aster_FRA_helper.LCR_terminate(LCR_type);
 end
+
+
+
 
 
 
@@ -158,12 +163,13 @@ if isempty(Freq_arr_Aster)
     return; % NOTE: early return
 end
 
+
+
 % NOTE: init Aster and Gen(also Aster)
 [Aster, Gen] = Aster_FRA.connect_to_devices(Aster_addr);
 Dev_handles.aster = Aster;
 Dev_handles.gen = Gen;
 % ------------------------------------
-
 
 try
 

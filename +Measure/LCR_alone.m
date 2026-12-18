@@ -76,21 +76,26 @@ end
 
 % FIXME: (2) init LCR here and do loop whitout reconnect
 
-Result = Aster_FRA.LCR_result_type.empty;
-N = numel(Freq_arr_LCR);
-for i = 1:N
-    disp([newline 'LCR freq list: ' num2str(i) '/' num2str(N)]); % FIXME: disp
-
-    Gen_freq = Freq_arr_LCR(i);
-    LCR_Result = Aster_FRA.LCR_measure(LCR_type, Gen_freq, ...
-        Gen_Voltage_level, Time_profile);
-    if ~isempty(LCR_Result)
-        LCR_Result.freq = Gen_freq;
-        Result = [Result LCR_Result];
-        gui.plot_fra_data(Fig_FRA, Result);
+try
+    Result = Aster_FRA.LCR_result_type.empty;
+    N = numel(Freq_arr_LCR);
+    for i = 1:N
+        disp([newline 'LCR freq list: ' num2str(i) '/' num2str(N)]); % FIXME: disp
+    
+        Gen_freq = Freq_arr_LCR(i);
+        LCR_Result = Aster_FRA.LCR_measure(LCR_type, Gen_freq, ...
+            Gen_Voltage_level, Time_profile);
+        if ~isempty(LCR_Result)
+            LCR_Result.freq = Gen_freq;
+            Result = [Result LCR_Result];
+            gui.plot_fra_data(Fig_FRA, Result);
+        end
     end
-end
 
+catch err
+    Aster_FRA_helper.LCR_terminate(LCR_type);
+    rethrow(err);
+end
 
 Aster_FRA_helper.LCR_terminate(LCR_type);
 
