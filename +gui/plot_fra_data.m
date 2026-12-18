@@ -45,6 +45,10 @@ Phi_arr = [Result.phi];
 Phi_err_arr = [Result.phi_err];
 Source_arr = [Result.source];
 
+if isempty(Freq_arr)
+    return
+end
+
 Aster_range = Source_arr == "Aster_FRA";
 LCR_range = Source_arr == "LCR";
 Other_range = ~(Aster_range | LCR_range);
