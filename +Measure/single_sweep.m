@@ -119,9 +119,12 @@ if LCR_avilable
         Gen_freq = Freq_arr_LCR(i);
         LCR_Result = Aster_FRA.LCR_measure(LCR_type, Gen_freq, ...
             Gen_Voltage_level, Time_profile);
-        LCR_Result.freq = Gen_freq;
-        Result_arr_LCR = [Result_arr_LCR LCR_Result];
-        gui.plot_fra_data(Fig_FRA, Result_arr_LCR);
+        if ~isempty(LCR_Result)
+            % FIXME: do we need && Aster_FRA.FRA_results_check_valid(Fit_Result) here?
+            LCR_Result.freq = Gen_freq;
+            Result_arr_LCR = [Result_arr_LCR LCR_Result];
+            gui.plot_fra_data(Fig_FRA, Result_arr_LCR);
+        end
     end
 end
 

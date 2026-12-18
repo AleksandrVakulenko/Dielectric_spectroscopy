@@ -84,9 +84,11 @@ for i = 1:N
     Gen_freq = Freq_arr_LCR(i);
     LCR_Result = Aster_FRA.LCR_measure(LCR_type, Gen_freq, ...
         Gen_Voltage_level, Time_profile);
-    LCR_Result.freq = Gen_freq;
-    Result = [Result LCR_Result];
-    gui.plot_fra_data(Fig_FRA, Result);
+    if ~isempty(LCR_Result)
+        LCR_Result.freq = Gen_freq;
+        Result = [Result LCR_Result];
+        gui.plot_fra_data(Fig_FRA, Result);
+    end
 end
 
 
