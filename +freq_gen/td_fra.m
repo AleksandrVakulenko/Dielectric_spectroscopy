@@ -61,6 +61,10 @@ arguments
         mustBeGreaterThanOrEqual(options.repeat, 1)} = 1
 end
 
+if f_min > f_max
+    error('f_min must me <= f_max')
+end
+
 if f_min <= 0 || f_max <= 0
     error("Freq must be >= 0");
 end

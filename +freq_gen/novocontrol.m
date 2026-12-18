@@ -55,6 +55,10 @@ arguments
         mustBeGreaterThanOrEqual(options.repeat, 1)} = 1
 end
 
+if f_min > f_max
+    error('f_min must me <= f_max')
+end
+
 if f_min <= 0 || f_max <= 0
     error("Freq must be >= 0");
 end
@@ -76,7 +80,7 @@ N = numel(freq_list);
 
 if options.repeat > 1
     freq_list = repmat(freq_list, options.repeat, 1);
-    freq_list = sort(freq_list);
+    freq_list = flip(sort(freq_list));
     N = numel(freq_list);
 end
 
