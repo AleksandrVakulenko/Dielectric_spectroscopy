@@ -68,8 +68,10 @@ F_range_LCR = Freq_arr >= LCR_lowest_freq;
 Freq_arr_LCR = Freq_arr(F_range_LCR);
 
 
+Result_arr_LCR = Aster_FRA.LCR_result_type.empty;
+Misc_data_arr = TDFRA_fit_core.Misc_data.empty;
+
 if isempty(Freq_arr_LCR)
-    Result_arr_LCR = Aster_FRA.LCR_result_type.empty;
     return;
 end
 
@@ -83,9 +85,6 @@ end
 
 
 % FIXME: (2) init LCR here and do loop whitout reconnect
-
-Result_arr_LCR = Aster_FRA.LCR_result_type.empty();
-Misc_data_arr = TDFRA_fit_core.Misc_data.empty();
 
 try
     N = numel(Freq_arr_LCR);

@@ -6,7 +6,6 @@ LCR_dev_class_name = "LCR_8230_dev";
 LCR_dev_GPIB_num = 7;
 % NOTE: replace with real TC
 TC311_port_number = 8;
-Temp_controller = Cryotel_TC311(TC311_port_number);
 
 
 
@@ -40,35 +39,46 @@ if ~exist
     mkdir(Save_folder);
 end
 
-Aster_FRA.switch_to_LCR(Aster_addr); % FIXME: uses Aster connection
 
-Fig_FRA = gui.init_FRA_figure();
+Temp_controller = Cryotel_TC311(TC311_port_number);
 
-Profile_list = ["ultra_fast", "common", "fine", "most_accurate"];
+try
+    Aster_FRA.switch_to_LCR(Aster_addr); % FIXME: uses Aster connection
 
-for i = 1:numel(Profile_list)
+    Fig_FRA = gui.init_FRA_figure();
 
-    Profile = Profile_list(i);
+    Profile_list = ["ultra_fast", "common", "fine", "most_accurate"];
 
-    disp(['Test for ' char(Profile) ': START']);
+    for i = 1:numel(Profile_list)
 
-    Settings.time_profile = Profile;
-    [Result, Misc_data] = Measure.LCR_alone(LCR_dev_class_name, Settings, ...
-        LCR_dev_GPIB_num, Fig_FRA, Temp_controller);
+        Profile = Profile_list(i);
 
-    disp(['Test for ' char(Profile) ': FINISH']);
+        disp(['Test for ' char(Profile) ': START']);
 
-    save([Save_folder filesep 'test_' num2str(i) '.mat'], "Result", "Misc_data")
+        Settings.time_profile = Profile;
+        [Result, Misc_data] = Measure.LCR_alone(LCR_dev_class_name, Settings, ...
+            LCR_dev_GPIB_num, Fig_FRA, Temp_controller);
 
-    disp(['Test for ' char(Profile) ': SAVE DATA']);
-    disp(newline)
+        disp(['Test for ' char(Profile) ': FINISH']);
+
+        save([Save_folder filesep 'test_' num2str(i) '.mat'], "Result", "Misc_data")
+
+        disp(['Test for ' char(Profile) ': SAVE DATA']);
+        disp(newline)
+
+    end
+
+
+    close(Fig_FRA);
+
+
+catch err
+    delete(Temp_controller)
+    rethrow(err)
 
 end
 
-
-close(Fig_FRA);
-
-
+delete(Temp_controller)
 
 
 
