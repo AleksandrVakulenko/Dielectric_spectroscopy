@@ -1,6 +1,9 @@
 % LCR_ALONE Measure a frequency list using only an external LCR meter.
-%   Result = LCR_alone(LCR_dev_class_name, Settings, LCR_dev_GPIB_num,
-%   Fig_FRA) returns an array of Aster_FRA.LCR_result_type objects.
+%   Result_arr_LCR = LCR_alone(LCR_dev_class_name, Settings, ...
+%       LCR_dev_GPIB_num, Fig_FRA, Temp_ctrl) returns an array of
+%   Aster_FRA.LCR_result_type objects.
+%   [Result_arr_LCR, Misc_data_arr] = LCR_alone(...) additionally returns
+%   acquisition timestamps and optional temperature samples for each result.
 %
 %   INPUTS:
 %       LCR_dev_class_name - "LCR_8230_dev", or empty to disable LCR.
@@ -11,22 +14,31 @@
 %       LCR_dev_GPIB_num   - GPIB address of the LCR meter.
 %       Fig_FRA            - Optional result figure from gui.init_FRA_figure.
 %                            Default = [].
+%       Temp_ctrl          - Optional temperature controller implementing
+%                            adev_traits.Temp_ctrl_traits. Default =
+%                            adev_dummy.temp_ctrl.
 %
 %   OUTPUTS:
-%       Result             - LCR results in the order of the filtered input
-%                            frequency list. Frequencies below 10 Hz are
-%                            omitted. An empty result is returned when no
-%                            eligible frequencies remain or LCR is unavailable.
+%       Result_arr_LCR - LCR results in the order of the filtered input
+%                        frequency list. Frequencies below 10 Hz are omitted.
+%       Misc_data_arr  - Array of TDFRA_fit_core.Misc_data objects matching
+%                        Result_arr_LCR by index. Each element contains
+%                        wall-clock timestamps from Aster_FRA.LCR_measure in
+%                        time_data. If a temperature controller is available,
+%                        temp_data contains one sample at relative time zero;
+%                        otherwise temp_data is an empty Temperature_data array.
+%
+%   Both outputs are empty arrays when no eligible frequencies remain or the
+%   LCR meter is unavailable.
 %
 %   NOTES:
 %       This function does not connect to Aster and does not return diagnostic
-%       Extra data. Use data_operation.save_result_file to save the result.
+%       Extra data. Use data_operation.save_result_file to save Result_arr_LCR.
+%       Misc_data_arr can be saved separately with MATLAB save.
 %
 %   See also Measure.single_sweep, Aster_FRA.LCR_measure,
-%   data_operation.save_result_file.
+%   TDFRA_fit_core.Misc_data, data_operation.save_result_file.
 
-
-% FIXME: add Misc_data
 
 function [Result_arr_LCR, Misc_data_arr] = LCR_alone(LCR_dev_class_name, Settings, ...
     LCR_dev_GPIB_num, Fig_FRA, Temp_ctrl)
@@ -122,6 +134,9 @@ Aster_FRA_helper.LCR_terminate(LCR_type);
 
 
 end
+
+
+
 
 
 
