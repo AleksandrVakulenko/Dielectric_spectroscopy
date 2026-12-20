@@ -5,6 +5,8 @@
 
 *.pdf
 
+*_exclude/
+
 DOCS/obsidian_docs/.obsidian/appearance.json
 DOCS/obsidian_docs/.obsidian/workspace.json
 DOCS/obsidian_docs/.obsidian/workspace-mobile.json

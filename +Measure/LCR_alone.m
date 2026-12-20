@@ -25,13 +25,17 @@
 %   See also Measure.single_sweep, Aster_FRA.LCR_measure,
 %   data_operation.save_result_file.
 
-function Result = LCR_alone(LCR_dev_class_name, Settings, ...
-    LCR_dev_GPIB_num, Fig_FRA)
+
+% FIXME: add Misc_data
+
+function [Result_arr_LCR, Misc_data_arr] = LCR_alone(LCR_dev_class_name, Settings, ...
+    LCR_dev_GPIB_num, Fig_FRA, Temp_ctrl)
 arguments
     LCR_dev_class_name string
     Settings % FIXME: (2) type
     LCR_dev_GPIB_num
     Fig_FRA = []
+    Temp_ctrl adev_traits.Temp_ctrl_traits = adev_dummy.temp_ctrl;
 end
 
 if isempty(LCR_dev_class_name) || LCR_dev_class_name == ""
@@ -42,6 +46,10 @@ elseif LCR_dev_class_name == "LCR_8230_dev"
 else
     error('LCR_dev_class_name: wrong value.');
 end
+
+% FIXME: could not be empty
+Temp_ctrl_avilable = ~isempty(Temp_ctrl) && ...
+                     ~isa(Temp_ctrl, "adev_dummy.temp_ctrl");
 
 
 Gen_Voltage_level = Settings.gen_amp;
@@ -61,7 +69,7 @@ Freq_arr_LCR = Freq_arr(F_range_LCR);
 
 
 if isempty(Freq_arr_LCR)
-    Result = Aster_FRA.LCR_result_type.empty;
+    Result_arr_LCR = Aster_FRA.LCR_result_type.empty;
     return;
 end
 
@@ -69,26 +77,40 @@ end
 LCR_avilable = Aster_FRA_helper.check_LCR_avilable(LCR_type);
 if ~LCR_avilable
     warning('LCR dev unavailable'); % FIXME: disp
-    Result = Aster_FRA.LCR_result_type.empty;
+    Result_arr_LCR = Aster_FRA.LCR_result_type.empty;
     return;
 end
 
 
 % FIXME: (2) init LCR here and do loop whitout reconnect
 
+Result_arr_LCR = Aster_FRA.LCR_result_type.empty();
+Misc_data_arr = TDFRA_fit_core.Misc_data.empty();
+
 try
-    Result = Aster_FRA.LCR_result_type.empty;
     N = numel(Freq_arr_LCR);
     for i = 1:N
         disp([newline 'LCR freq list: ' num2str(i) '/' num2str(N)]); % FIXME: disp
     
         Gen_freq = Freq_arr_LCR(i);
-        LCR_Result = Aster_FRA.LCR_measure(LCR_type, Gen_freq, ...
+        [LCR_Result, Time_data] = Aster_FRA.LCR_measure(LCR_type, Gen_freq, ...
             Gen_Voltage_level, Time_profile);
         if ~isempty(LCR_Result)
+            if Temp_ctrl_avilable
+                Temp_data = TDFRA_fit_core.Temperature_data;
+                Temp_data.time = 0;
+                Temp_data.temp_a = Temp_ctrl.get_actual_temp();
+                disp(['    T = ' num2str(Temp_data.temp_a) ' K' newline]); % FIXME: disp
+            else
+                Temp_data = TDFRA_fit_core.Temperature_data.empty;
+            end
+            Misc_data = TDFRA_fit_core.Misc_data;
+            Misc_data.time_data = Time_data;
+            Misc_data.temp_data = Temp_data;
+            Misc_data_arr = [Misc_data_arr Misc_data];
             LCR_Result.freq = Gen_freq;
-            Result = [Result LCR_Result];
-            gui.plot_fra_data(Fig_FRA, Result);
+            Result_arr_LCR = [Result_arr_LCR LCR_Result];
+            gui.plot_fra_data(Fig_FRA, Result_arr_LCR);
         end
     end
 
@@ -101,3 +123,24 @@ Aster_FRA_helper.LCR_terminate(LCR_type);
 
 
 end
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
