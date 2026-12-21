@@ -102,7 +102,7 @@ Noisy_env = Settings.noise_env_flag;
 % FIXME: make it static and abstract:
 % Limits = LCR_dev.get_max_amp_and_freq();
 Aster_highest_freq = 200; % FIXME: get from instrument
-LCR_lowest_freq = 100; % FIXME: get from instrument
+LCR_lowest_freq = 10; % FIXME: get from instrument
 
 F_range_Aster = Freq_arr <= Aster_highest_freq; 
 F_range_LCR = Freq_arr >= LCR_lowest_freq; 
